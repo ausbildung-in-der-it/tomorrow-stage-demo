@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('learning_sessions', function (Blueprint $table) {
+            $table->id();
+            $table->string('topic');
+            $table->string('author');
+            $table->string('icon')->default('book-open');
+            $table->string('status')->default('completed');
+            $table->json('content')->nullable();
+            $table->json('sources')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('learning_sessions');
+    }
+};
